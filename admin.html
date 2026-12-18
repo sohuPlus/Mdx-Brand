@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Order Portal | MDX BRAND — Since 1989</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="admin-body">
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span>MDX ATELIER OPERATIONS &middot; ADMIN PORTAL</span>
+      <span class="dot-sep" aria-hidden="true"></span>
+      <span>VERIFY PREPAID ORDERS &amp; DISPATCH</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-lockup" aria-label="MDX Brand Home">
+        <span class="brand-emblem">
+          <img src="assets/images/mdx-brand-logo.jpg" alt="MDX Monogram Emblem" />
+        </span>
+        <span class="brand-text">
+          <strong>MDX BRAND</strong>
+          <small>ADMIN PORTAL</small>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="account-pill">View Storefront</a>
+        <button type="button" class="bag-trigger" id="admin-logout-btn" hidden>Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="admin-main">
+    <div class="container">
+      <!-- Admin Passcode Gate -->
+      <section class="admin-gate-card" id="admin-login-view">
+        <span class="mono-label">RESTRICTED ACCESS</span>
+        <h1>Admin Order Verification</h1>
+        <p class="admin-sub">
+          Enter the atelier admin passcode to review incoming prepaid orders, confirm orders for stitching/pressing, and add shipping tracking numbers.
+        </p>
+
+        <form id="admin-login-form" class="admin-login-form">
+          <label class="auth-field">
+            <span>Admin Passcode</span>
+            <div class="password-input-wrap">
+              <input
+                type="password"
+                name="passcode"
+                id="admin-passcode-input"
+                required
+                placeholder="Enter admin passcode"
+                autocomplete="current-password"
+              />
+              <button
+                type="button"
+                class="toggle-passcode-btn"
+                id="toggle-admin-passcode"
+                aria-label="Show passcode"
+                aria-pressed="false"
+              >
+                Show
+              </button>
+            </div>
+          </label>
+          <p class="form-error" id="admin-login-error" hidden></p>
+          <button type="submit" class="btn btn-primary btn-full" id="admin-login-submit">
+            Unlock Admin Dashboard &rarr;
+          </button>
+          <p class="admin-hint">
+            Default local passcode: <code>MDX123</code> (override via <code>MDX_ADMIN_PASSCODE</code> env variable).
+          </p>
+        </form>
+      </section>
+
+      <!-- Admin Order Management Dashboard -->
+      <section id="admin-dashboard-view" hidden>
+        <div class="admin-top-bar">
+          <div>
+            <span class="mono-label">LIVE ORDER QUEUE</span>
+            <h1>Atelier Order Management</h1>
+          </div>
+          <button type="button" class="btn btn-primary" id="admin-refresh-btn">Refresh Orders</button>
+        </div>
+
+        <div class="admin-stats-grid" id="admin-stats-grid">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <div class="admin-controls-bar">
+          <div class="admin-filter-tabs" id="admin-filter-tabs">
+            <button type="button" class="filter-tab active" data-filter="ALL">All Orders</button>
+            <button type="button" class="filter-tab" data-filter="Pending Admin Confirmation">Pending Confirmation</button>
+            <button type="button" class="filter-tab" data-filter="Confirmed — Preparing Atelier Dispatch">Confirmed</button>
+            <button type="button" class="filter-tab" data-filter="Packed & Pressed">Packed &amp; Pressed</button>
+            <button type="button" class="filter-tab" data-filter="Shipped">Shipped</button>
+            <button type="button" class="filter-tab" data-filter="Delivered">Delivered</button>
+            <button type="button" class="filter-tab" data-filter="Cancelled">Cancelled</button>
+          </div>
+
+          <input
+            type="search"
+            id="admin-search-input"
+            class="admin-search"
+            placeholder="Search Order ID, name, phone, or email..."
+            aria-label="Search orders"
+          />
+        </div>
+
+        <div class="admin-orders-list" id="admin-orders-list">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="toast" id="admin-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="admin.js"></script>
+</body>
+</html>

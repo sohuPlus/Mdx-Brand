@@ -1,0 +1,10 @@
+{
+  "name": "mdx-brand-store",
+  "version": "1.0.0",
+  "description": "MDX Brand (Since 1989) official online clothing store and order portal",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "private": true
+}

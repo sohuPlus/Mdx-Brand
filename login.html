@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Sign In &amp; Account | MDX BRAND — Since 1989</title>
+  <meta name="description" content="Sign in or create your MDX Brand customer account to auto-fill online checkout and track your atelier orders." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="auth-page-body">
+  <div class="announcement-bar">
+    <div class="container announcement-inner">
+      <span>MDX CLIENT PORTAL &middot; EST. 1989</span>
+      <span class="dot-sep" aria-hidden="true"></span>
+      <span>PREPAID ONLINE ORDERS ONLY</span>
+      <span class="dot-sep" aria-hidden="true"></span>
+      <span>USE CODE <code>MDX1989</code> FOR 10% OFF</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-lockup" aria-label="MDX Brand Storefront">
+        <span class="brand-emblem">
+          <img src="assets/images/mdx-brand-logo.jpg" alt="MDX Monogram Emblem" />
+        </span>
+        <span class="brand-text">
+          <strong>MDX BRAND</strong>
+          <small>SINCE 1989</small>
+        </span>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html#collection" class="account-pill">Collection</a>
+        <a href="index.html" class="bag-trigger">Back to Store &rarr;</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-main">
+    <div class="container auth-grid">
+      <!-- Brand Visual Column -->
+      <section class="auth-brand-panel">
+        <img src="assets/images/mdx-hero-banner.jpg" alt="MDX Brand Stone Banner" class="auth-bg-img" />
+        <div class="auth-bg-overlay"></div>
+
+        <div class="auth-brand-content">
+          <div class="auth-emblem-badge">
+            <img src="assets/images/mdx-brand-logo.jpg" alt="MDX Circular Logo" />
+          </div>
+          <span class="eyebrow">
+            <span class="crimson-pip"></span>
+            <span>ATELIER MEMBERSHIP &middot; SINCE 1989</span>
+          </span>
+          <h1>Your MDX Client Account.</h1>
+          <p>
+            Sign in or register to unlock instant checkout auto-fill, unified order tracking, and direct access to limited MDX drops.
+          </p>
+
+          <ul class="auth-perks">
+            <li>
+              <strong>01. Express Prepaid Checkout</strong>
+              <span>Your name, phone, email, and city pre-fill automatically when ordering.</span>
+            </li>
+            <li>
+              <strong>02. Live Order Archive</strong>
+              <span>All your MDX-89 order receipts and dispatch statuses saved in one place.</span>
+            </li>
+            <li>
+              <strong>03. Small-Batch Priority</strong>
+              <span>Early access to upcoming tailored silhouettes and botanical prints.</span>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Auth Form / Profile Dashboard Column -->
+      <section class="auth-card-panel">
+        <!-- Logged-out View -->
+        <div id="auth-forms-view">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" class="auth-tab active" id="tab-login" role="tab" aria-selected="true">Sign In</button>
+            <button type="button" class="auth-tab" id="tab-register" role="tab" aria-selected="false">Create Account</button>
+          </div>
+
+          <!-- Login Form -->
+          <form id="login-form" class="auth-form">
+            <div class="auth-form-head">
+              <span class="mono-label">WELCOME BACK</span>
+              <h2>Sign In to Your Account</h2>
+            </div>
+
+            <label class="auth-field">
+              <span>Email Address *</span>
+              <input type="email" name="email" required placeholder="you@example.com" autocomplete="email" />
+            </label>
+
+            <label class="auth-field">
+              <span>Password *</span>
+              <input type="password" name="password" required placeholder="Enter your password" autocomplete="current-password" />
+            </label>
+
+            <p class="form-error" id="login-error" hidden></p>
+
+            <button type="submit" class="btn btn-primary btn-full" id="login-submit-btn">Sign In &rarr;</button>
+
+            <p class="auth-switch-note">
+              New to MDX Brand?
+              <button type="button" class="text-link-btn" id="goto-register-btn">Create an account</button>
+            </p>
+          </form>
+
+          <!-- Register Form -->
+          <form id="register-form" class="auth-form" hidden>
+            <div class="auth-form-head">
+              <span class="mono-label">NEW CLIENT</span>
+              <h2>Create Customer Account</h2>
+            </div>
+
+            <div class="form-grid-2">
+              <label class="auth-field">
+                <span>Full Name *</span>
+                <input type="text" name="fullName" required placeholder="e.g. Aarav Sharma" autocomplete="name" />
+              </label>
+              <label class="auth-field">
+                <span>Phone / WhatsApp *</span>
+                <input type="tel" name="phone" required placeholder="+91 98765 43210" autocomplete="tel" />
+              </label>
+            </div>
+
+            <label class="auth-field">
+              <span>Email Address *</span>
+              <input type="email" name="email" required placeholder="you@example.com" autocomplete="email" />
+            </label>
+
+            <label class="auth-field">
+              <span>Password (min. 6 characters) *</span>
+              <input type="password" name="password" required minlength="6" placeholder="Create a password" autocomplete="new-password" />
+            </label>
+
+            <div class="form-grid-2">
+              <label class="auth-field">
+                <span>City (Optional)</span>
+                <input type="text" name="city" placeholder="Mumbai" autocomplete="address-level2" />
+              </label>
+              <label class="auth-field">
+                <span>Street Address (Optional)</span>
+                <input type="text" name="address" placeholder="Flat / Street" autocomplete="street-address" />
+              </label>
+            </div>
+
+            <p class="form-error" id="register-error" hidden></p>
+
+            <button type="submit" class="btn btn-primary btn-full" id="register-submit-btn">Create Account &rarr;</button>
+
+            <p class="auth-switch-note">
+              Already have an account?
+              <button type="button" class="text-link-btn" id="goto-login-btn">Sign in instead</button>
+            </p>
+          </form>
+        </div>
+
+        <!-- Logged-in Account Dashboard View -->
+        <div id="account-dashboard-view" class="account-dashboard" hidden>
+          <div class="account-header-row">
+            <div>
+              <span class="mono-label">SIGNED IN</span>
+              <h2 id="dash-name">Customer Name</h2>
+              <p class="account-meta" id="dash-contact"></p>
+            </div>
+            <button type="button" class="btn-outline-sm" id="logout-btn">Sign Out</button>
+          </div>
+
+          <div class="account-actions-bar">
+            <a href="index.html#collection" class="btn btn-primary">Shop Collection &rarr;</a>
+            <a href="index.html" class="btn-outline-sm" style="padding:0.75rem 1.2rem;border-radius:999px;">Return to Home</a>
+          </div>
+
+          <div class="account-orders-section">
+            <h3>Your Recent Orders</h3>
+            <div id="dash-orders-list" class="dash-orders-list">
+              <p class="account-meta">Loading your orders...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="login.js"></script>
+</body>
+</html>
